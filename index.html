@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>你点进来了</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .text {
+      font-size: 10vw;
+      font-weight: 900;
+      text-align: center;
+      animation: rainbow 0.6s infinite, blink 0.8s infinite;
+    }
+
+    @keyframes rainbow {
+      0%   { color: red; }
+      16%  { color: orange; }
+      32%  { color: yellow; }
+      48%  { color: green; }
+      64%  { color: cyan; }
+      80%  { color: blue; }
+      100% { color: purple; }
+    }
+
+    @keyframes blink {
+      0%   { opacity: 1; }
+      50%  { opacity: 0.2; }
+      100% { opacity: 1; }
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 20px;
+      font-size: 14px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body onclick="playMusic()">
+  <div class="text">点进来的是GAY</div>
+  <div class="hint">点击屏幕播放音乐</div>
+
+  <audio id="bgm" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function playMusic() {
+      const audio = document.getElementById('bgm');
+      audio.play();
+    }
+  </script>
+</body>
+</html>
